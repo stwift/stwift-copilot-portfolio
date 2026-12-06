@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="488" viewBox="0 0 960 488" role="img" aria-labelledby="title desc">
+  <title id="title">STWIFT Copilot conversation data flow</title>
+  <desc id="desc">Consented Windows audio goes through per-source speech detection and local transcription. The answer engine combines recent turns with eligible document excerpts. It can show a local preview, search with separate permission and stream a response from the selected local or cloud provider.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#527486"/>
+    </marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#183443}
+      .heading{font-size:24px;font-weight:700}
+      .name{font-size:18px;font-weight:700}
+      .detail{font-size:15px}
+      .local{fill:#e3f1ed;stroke:#6a9589;stroke-width:1.5}
+      .process{fill:#e8eff6;stroke:#8197af;stroke-width:1.5}
+      .outside{fill:#fff2da;stroke:#ad8b47;stroke-width:1.5}
+      .edge{fill:none;stroke:#527486;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="960" height="488" rx="16" fill="#fafcfd"/>
+  <text x="30" y="43" class="heading">From conversation audio to an on-screen suggestion</text>
+  <g class="edge">
+    <path d="M287 107 H349"/>
+    <path d="M603 107 H666"/>
+    <path d="M793 146 V181"/>
+    <path d="M287 221 H349"/>
+    <path d="M666 221 H603"/>
+    <path d="M477 261 V285 H155 V309"/>
+    <path d="M477 261 V309"/>
+    <path d="M603 239 H631 Q649 239 649 256 V272 Q649 285 664 285 H785 Q793 285 793 295 V309"/>
+    <path d="M287 349 H349"/>
+    <path d="M477 389 V432"/>
+    <path d="M793 389 V438 H613"/>
+  </g>
+  <g>
+    <rect x="30" y="68" width="257" height="78" rx="8" class="local"/>
+    <text x="46" y="101" class="name">Consented Windows audio</text>
+    <text x="46" y="127" class="detail">Microphone / WASAPI playback</text>
+    <rect x="350" y="68" width="253" height="78" rx="8" class="local"/>
+    <text x="366" y="101" class="name">Per-source Silero VAD</text>
+    <text x="366" y="127" class="detail">Calibration and segmentation</text>
+    <rect x="667" y="68" width="263" height="78" rx="8" class="local"/>
+    <text x="683" y="101" class="name">Local transcription</text>
+    <text x="683" y="127" class="detail">faster-whisper on original audio</text>
+    <rect x="30" y="182" width="257" height="78" rx="8" class="local"/>
+    <text x="46" y="215" class="name">Personal library</text>
+    <text x="46" y="241" class="detail">Eligible document excerpts</text>
+    <rect x="350" y="182" width="253" height="78" rx="8" class="process"/>
+    <text x="366" y="215" class="name">Answer engine</text>
+    <text x="366" y="241" class="detail">Context and session permissions</text>
+    <rect x="667" y="182" width="263" height="78" rx="8" class="local"/>
+    <text x="683" y="215" class="name">Conversation context</text>
+    <text x="683" y="241" class="detail">Recent turns and current question</text>
+    <rect x="30" y="310" width="257" height="78" rx="8" class="outside"/>
+    <text x="46" y="343" class="name">Optional web search</text>
+    <text x="46" y="369" class="detail">Public query → source evidence</text>
+    <rect x="350" y="310" width="253" height="78" rx="8" class="process"/>
+    <text x="366" y="343" class="name">Selected provider</text>
+    <text x="366" y="369" class="detail">Local Ollama or permitted cloud</text>
+    <rect x="667" y="310" width="263" height="78" rx="8" class="local"/>
+    <text x="683" y="343" class="name">Local preliminary hint</text>
+    <text x="683" y="369" class="detail">Available while search runs</text>
+    <rect x="336" y="432" width="277" height="39" rx="8" class="process"/>
+    <text x="474" y="458" class="name" text-anchor="middle">Session window</text>
+  </g>
+</svg>
