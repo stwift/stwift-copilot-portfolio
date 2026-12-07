@@ -25,6 +25,10 @@ The same executable processed 30 direct questions and 30 reference questions per
 
 Both cases met the preset overlay overhead target of at most 50 ms by median and 100 ms at p95 under those conditions. The compact window also showed the complete point in all 60 trials at 125% scaling. Windows transparency effects were disabled on this machine, so the Acrylic fallback was exercised. The timing of active Acrylic blur on another configuration remains unmeasured.
 
+Across the regular window, compact window, opaque overlay, translucent overlay and requested Acrylic mode, all **300 of 300** trials showed the correct point. A separate run displayed **30 of 30** while an isolated Edge instance rendered a local animation.
+
+A second test started from two synthetic spoken questions and used real speech detection and Large-v3-turbo on the GPU. Each recording was repeated three times in each of two views. All **12 of 12** trials completed in 0.4.0. With the translucent overlay, the median time from the last active audio sample to a visible correct point was **919 ms** for the direct question and **1,032 ms** for the reference question. Each of those medians has three observations. The answer and search still came from the fixed local test transport. A Discord call, physical audio capture, a live search provider and a second physical monitor remain untested in this series.
+
 ## Speech regression
 
 The Windows test laptop used a Ryzen 7 8845HS, RTX 4060 Laptop GPU and 32 GB RAM. Public recordings were fed through the same paced 40 ms audio blocks on each version. The check compared final transcripts with 0.3.1 and word errors against reference text.
