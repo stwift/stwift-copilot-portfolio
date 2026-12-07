@@ -4,6 +4,14 @@
 
 STWIFT Copilot is a Windows desktop assistant for people taking part in a conversation. It transcribes speech locally, keeps track of recent turns and streams suggested replies. A participant can look up an approved note, check a source and decide what to say while the conversation continues.
 
+## The conversation overlay in 0.4.0
+
+![Floating Windows panel with a synthetic practice question and local fixture answer](assets/screenshots/overlay040-dark.png)
+
+*Actual 0.4.0 window with capture off. A local fixture supplied the training question, answer and source card.*
+
+The floating window keeps the current question, suggestion and session controls within reach. The participant can adjust the background, pass clicks to the app underneath, restore control with a shortcut and stop the session. The main window and overlay share the same audio and response pipeline. In a local replay, all 21 final transcripts matched the stable 0.3.1 build. The owner defined the acceptance criteria and will run the first consented Discord practice. AI coding agents implemented the window and instrumented the tests. [Windows overlay and local test results](docs/OVERLAY-040.md)
+
 ![Windows demo showing a local transcript, a synthetic conversion example and a saved answer card](assets/screenshots/session.png)
 
 *Native Windows interface, version 0.3.0. Local Whisper Small transcribed the sample. The ChatGPT card comes from an earlier subscription test. Both screenshots use a separate test profile.* [Walk through the demo](assets/demo/conversion-walkthrough.md)
@@ -24,6 +32,8 @@ STWIFT Copilot is a Windows desktop assistant for people taking part in a conver
 ## Architecture and stack
 
 ![Data flow from consented capture through local recognition to context, optional search and streamed answers](assets/diagrams/data-flow.svg)
+
+This project explores practical AI engineering decisions. Separate recognition profiles address language differences, reference text exposes transcription errors, and per-stage timings show when the participant actually receives a usable answer.
 
 Python 3.13 and Tk run the desktop interface. A child process owns Windows audio capture (PyAudioWPatch and WASAPI), per-source Silero voice activity detection and local faster-whisper recognition. A SQLite document library uses Windows DPAPI to protect stored content. The response engine can stream from ChatGPT or a local Ollama model. The optional OpenAI API route has a separate spending permission. [Architecture](docs/ARCHITECTURE.md) · [Privacy controls](docs/SECURITY.md)
 
